@@ -1,15 +1,15 @@
 <?php
 /**
- * Plugin Name: Coder Snippet Studio
+ * Plugin Name: Glowing Coders Code Studio
  * Description: Reuse reviewed HTML and plain text with inactive-first saves, individual controls and shortcodes.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.4
  * Requires PHP: 8.2
  * Author: Glowing Coders
  * Author URI: https://glowingcoders.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: coder-snippet-studio
+ * Text Domain: glowing-coders-code-studio
  *
  * @package WPSnippetStudio
  */
@@ -18,7 +18,7 @@ namespace GlowingCoders\WPSnippetStudio;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPSSTUDIO_VERSION', '1.0.0' );
+define( 'WPSSTUDIO_VERSION', '1.0.1' );
 define( 'WPSSTUDIO_FILE', __FILE__ );
 define( 'WPSSTUDIO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPSSTUDIO_URL', plugin_dir_url( __FILE__ ) );
@@ -36,7 +36,7 @@ if ( is_multisite() ) {
 	add_action(
 		'admin_notices',
 		static function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Coder Snippet Studio supports single-site WordPress. Content output is disabled on multisite.', 'coder-snippet-studio' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Glowing Coders Code Studio supports single-site WordPress. Content output is disabled on multisite.', 'glowing-coders-code-studio' ) . '</p></div>';
 		}
 	);
 	return;

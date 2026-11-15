@@ -1,7 +1,7 @@
 {
-  "name": "coder-snippet-studio-development",
+  "name": "glowing-coders-code-studio-development",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Development checks for the HTML/text edition; no npm dependencies are shipped.",
   "scripts": {
     "test:browser": "node tests/browser.mjs"

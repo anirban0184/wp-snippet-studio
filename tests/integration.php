@@ -28,7 +28,7 @@ $activate = static function ( $id ) use ( $repo ) {
 };
 try {
 	$check( Installer::ready() && Permissions::can_manage(), 'Authorized installed content edition' );
-	$check( '1.0.0' === WPSSTUDIO_VERSION && ! class_exists( 'GlowingCoders\\WPSnippetStudio\\Runner' ), 'Only content renderer loaded' );
+	$check( '1.0.1' === WPSSTUDIO_VERSION && ! class_exists( 'GlowingCoders\\WPSnippetStudio\\Runner' ), 'Only content renderer loaded' );
 	$check( ! is_file( WPSSTUDIO_PATH . 'includes/class-runner.php' ), 'Executable runner absent from installed package' );
 	$check( array( 'html', 'text' ) === Validator::TYPES, 'Only content types accepted' );
 	foreach ( array( 'php', 'js', 'css', 'PHP', 'unknown' ) as $type ) {

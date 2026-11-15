@@ -1,10 +1,10 @@
-=== Coder Snippet Studio ===
+=== Glowing Coders Code Studio ===
 Contributors: glowingcoders
 Tags: reusable content, html, text, shortcodes, snippets
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Create reusable HTML and plain text with inactive-first saves, separate activati
 
 == Description ==
 
-Coder Snippet Studio helps administrators maintain repeated content in one place. Use it for contact details, opening hours, notices, calls to action and other reusable HTML or plain text.
+Glowing Coders Code Studio helps administrators maintain repeated content in one place. Use it for contact details, opening hours, notices, calls to action and other reusable HTML or plain text.
 
 Each snippet is saved inactive. Review its filtered content, activate it, and place its shortcode wherever WordPress processes shortcodes. Editing an active snippet makes it inactive again until you review and reactivate it.
 
@@ -37,7 +37,7 @@ Source and development tools: https://github.com/anirban0184/wp-snippet-studio
 
 == Installation ==
 
-1. Install Coder Snippet Studio and activate it on a single-site installation using WordPress 6.4+ and PHP 8.2+.
+1. Install Glowing Coders Code Studio and activate it on a single-site installation using WordPress 6.4+ and PHP 8.2+.
 2. Open Snippet Studio > Add New.
 3. Add a title, choose HTML or plain text, enter content and save inactive.
 4. Review the saved content, then activate it from All Snippets.
@@ -64,6 +64,9 @@ Ordinary uninstall preserves the custom table and settings. To opt into permanen
 In the existing WordPress database, in the table {prefix}wpsstudio_snippets. There is no separate database or external storage service.
 
 == Changelog ==
+
+= 1.0.1 =
+* Rename the plugin to Glowing Coders Code Studio.
 
 = 1.0.0 =
 * Initial HTML/plain-text edition with inactive saves, individual activation, reusable shortcodes and output pause.

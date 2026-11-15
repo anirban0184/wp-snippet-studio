@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Rename the plugin to Glowing Coders Code Studio and update the WordPress.org slug and text domain.
+
 ## 1.0.0 — HTML/text submission candidate
 
 - Rename to Coder Snippet Studio with the coder-snippet-studio folder, main file and text domain; retain existing database identifiers and shortcode for content compatibility.
