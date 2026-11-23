@@ -4,7 +4,7 @@ Tags: reusable content, html, text, shortcodes, snippets
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,9 @@ Ordinary uninstall preserves the custom table and settings. To opt into permanen
 In the existing WordPress database, in the table {prefix}wpsstudio_snippets. There is no separate database or external storage service.
 
 == Changelog ==
+
+= 1.0.2 =
+* Sanitize the unslashed action nonce before verification.
 
 = 1.0.1 =
 * Rename the plugin to Glowing Coders Code Studio.

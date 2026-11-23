@@ -54,7 +54,7 @@ final class Admin {
 		$action = isset( $post['wpsstudio_action'] ) && is_string( $post['wpsstudio_action'] ) ? $post['wpsstudio_action'] : '';
 		$raw_id = $post['id'] ?? null;
 		$id     = Validator::id( $raw_id );
-		$nonce  = isset( $post['_wpnonce'] ) && is_string( $post['_wpnonce'] ) ? $post['_wpnonce'] : '';
+		$nonce  = isset( $post['_wpnonce'] ) && is_string( $post['_wpnonce'] ) ? sanitize_text_field( $post['_wpnonce'] ) : '';
 		if ( ! is_string( $raw_id ) || ( '0' !== $raw_id && ! $id ) || ! in_array( $action, array( 'save', 'activate', 'deactivate', 'delete', 'pause', 'resume' ), true ) || ! wp_verify_nonce( $nonce, 'wpsstudio_' . $action . '_' . $id ) ) {
 			wp_die( esc_html__( 'The security check failed. Reload this page and try again.', 'glowing-coders-code-studio' ), '', array( 'response' => 403 ) );
 		}

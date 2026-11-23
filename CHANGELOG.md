@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Sanitize the unslashed action nonce before verification.
+
 ## 1.0.1
 
 - Rename the plugin to Glowing Coders Code Studio and update the WordPress.org slug and text domain.

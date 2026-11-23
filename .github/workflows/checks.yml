@@ -96,13 +96,13 @@ jobs:
           php "$RUNNER_TEMP/legacy/scripts/build.php"
           php scripts/build.php
           php tests/package.php
-          cat build/glowing-coders-code-studio-1.0.1.zip.sha256
+          cat build/glowing-coders-code-studio-1.0.2.zip.sha256
       - name: Verify actual legacy-package upgrade and content security
         run: |
           wp plugin install "$RUNNER_TEMP/legacy/build/wp-snippet-studio-0.1.1.zip" --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
           wp plugin deactivate wp-snippet-studio --skip-plugins=wp-snippet-studio --path="$RUNNER_TEMP/wordpress" --user=studioqa
           wp eval-file tests/upgrade-fixture.php --skip-plugins=wp-snippet-studio --path="$RUNNER_TEMP/wordpress" --user=studioqa
-          wp plugin install build/glowing-coders-code-studio-1.0.1.zip --force --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
+          wp plugin install build/glowing-coders-code-studio-1.0.2.zip --force --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
           wp eval-file tests/upgrade-assert.php --path="$RUNNER_TEMP/wordpress" --user=studioqa
           wp eval-file tests/integration.php --path="$RUNNER_TEMP/wordpress" --user=studioqa
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -130,10 +130,10 @@ jobs:
           wp plugin deactivate glowing-coders-code-studio --path="$RUNNER_TEMP/wordpress" --user=studioqa
           wp plugin activate glowing-coders-code-studio --path="$RUNNER_TEMP/wordpress" --user=studioqa
           WPSSTUDIO_RETENTION_ACTION=check wp eval-file tests/retention.php --path="$RUNNER_TEMP/wordpress" --user=studioqa
-          wp plugin install build/glowing-coders-code-studio-1.0.1.zip --force --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
+          wp plugin install build/glowing-coders-code-studio-1.0.2.zip --force --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
           WPSSTUDIO_RETENTION_ACTION=check wp eval-file tests/retention.php --path="$RUNNER_TEMP/wordpress" --user=studioqa
           wp plugin uninstall glowing-coders-code-studio --deactivate --path="$RUNNER_TEMP/wordpress" --user=studioqa
-          wp plugin install build/glowing-coders-code-studio-1.0.1.zip --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
+          wp plugin install build/glowing-coders-code-studio-1.0.2.zip --activate --path="$RUNNER_TEMP/wordpress" --user=studioqa
           WPSSTUDIO_RETENTION_ACTION=check wp eval-file tests/retention.php --path="$RUNNER_TEMP/wordpress" --user=studioqa
           WPSSTUDIO_RETENTION_ACTION=remove wp eval-file tests/retention.php --path="$RUNNER_TEMP/wordpress" --user=studioqa
       - name: Official WordPress Plugin Check, unfiltered default checks
@@ -149,7 +149,7 @@ jobs:
         with:
           name: glowing-coders-code-studio-submission-candidate
           path: |
-            build/glowing-coders-code-studio-1.0.1.zip
-            build/glowing-coders-code-studio-1.0.1.zip.sha256
+            build/glowing-coders-code-studio-1.0.2.zip
+            build/glowing-coders-code-studio-1.0.2.zip.sha256
             build/content/plugin-check.json
           if-no-files-found: error
