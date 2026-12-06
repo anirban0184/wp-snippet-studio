@@ -6,7 +6,7 @@ namespace GlowingCoders\WPSnippetStudio;
 defined( 'ABSPATH' ) || exit;
 
 final class Validator {
-	public const TYPES = array( 'html', 'text' );
+	public const TYPES = array( 'html', 'text', 'css' );
 
 	public static function snippet( array $input ): array|\WP_Error {
 		foreach ( array( 'title', 'description', 'code', 'type' ) as $field ) {
@@ -19,12 +19,15 @@ final class Validator {
 			return new \WP_Error( 'title', __( 'Add a title of 1–150 characters.', 'glowing-coders-code-studio' ) );
 		}
 		if ( ! in_array( $input['type'], self::TYPES, true ) ) {
-			return new \WP_Error( 'type', __( 'Choose HTML or plain text.', 'glowing-coders-code-studio' ) );
+			return new \WP_Error( 'type', __( 'Choose HTML, CSS or plain text.', 'glowing-coders-code-studio' ) );
 		}
 		if ( strlen( $input['code'] ) > 1048576 ) {
 			return new \WP_Error( 'size', __( 'Each snippet can contain up to 1 MB of content.', 'glowing-coders-code-studio' ) );
 		}
 		$code = 'html' === $input['type'] ? self::html( $input['code'] ) : wp_check_invalid_utf8( $input['code'] );
+		if ( 'css' === $input['type'] && ( str_contains( $code, '<' ) || str_contains( $code, "\0" ) || $code !== $input['code'] ) ) {
+			return new \WP_Error( 'css', __( 'Enter CSS only, without HTML tags, null bytes or invalid UTF-8.', 'glowing-coders-code-studio' ) );
+		}
 		if ( '' === trim( $code ) ) {
 			return new \WP_Error( 'empty', __( 'Add supported content before saving.', 'glowing-coders-code-studio' ) );
 		}
@@ -33,7 +36,7 @@ final class Validator {
 			'description' => sanitize_textarea_field( $input['description'] ),
 			'code'        => $code,
 			'type'        => $input['type'],
-			'scope'       => 'shortcode',
+			'scope'       => 'css' === $input['type'] ? 'frontend' : 'shortcode',
 		);
 	}
 

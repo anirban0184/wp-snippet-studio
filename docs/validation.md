@@ -1,3 +1,7 @@
+# Version 1.1.0 validation — 2026-12-06
+
+Tested locally on WordPress 7.1.4 / PHP 8.2 / MariaDB 11.4. WordPress coding standards and PHP compatibility checks passed. The official Plugin Check returned “Success: Checks complete. No errors found.” All 67 content integration checks and 13 CSS lifecycle/security checks passed. An actual package upgrade from published 1.0.2 preserved the active HTML record, approval signature and full record hash. The 15-file installation ZIP passed exact source/manifest validation. Three directory screenshots show the working disposable WordPress UI; they are not generated mockups. CI covers the wider WordPress/PHP matrix separately.
+
 # Coder Snippet Studio validation — 2026-11-06
 
 Renamed the plugin, main file, archive folder and text domain to `coder-snippet-studio` at the owner’s request after finding a conflicting project name. Local PHP/JavaScript syntax and 15-file package checks passed. The renamed runtime passed standards/dependency checks and all three WordPress/PHP test combinations in run 42088469138. Its official Plugin Check reported “Success: Checks complete. No errors found.” The report parser initially rejected that clean-result wording; commit 739c70d fixes the parser and run 42088807231 validates that change. WordPress.org accepted the submitted ZIP and reported Automated Plugin Scanning: Pass; status Awaiting Review. Submitted ZIP SHA-256: `dbf743e067a1141c913d25e967a0d869fa7445d2f5a19af83845b16e4f3540c6`. Earlier results below apply to the previous identity only.

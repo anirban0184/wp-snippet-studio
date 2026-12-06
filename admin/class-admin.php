@@ -160,6 +160,7 @@ final class Admin {
 		$wpsstudio_editing = $this->editing();
 		$wpsstudio_counts  = Installer::ready() ? $this->repository->counts() : array(
 			'html' => 0,
+			'css'  => 0,
 			'text' => 0,
 			'all'  => 0,
 		);

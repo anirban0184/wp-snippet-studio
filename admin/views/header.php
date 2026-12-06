@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 				data-confirm="<?php esc_attr_e( 'Resume output from all active content snippets?', 'glowing-coders-code-studio' ); ?>"<?php endif; ?>><?php echo Renderer::paused() ? esc_html__( 'Resume output', 'glowing-coders-code-studio' ) : esc_html__( 'Pause all output', 'glowing-coders-code-studio' ); ?></button>
 		</form>
 	</div>
-	<p class="wpsstudio-subtitle"><?php esc_html_e( 'Reusable HTML and plain text. Save inactive, review, then activate where needed.', 'glowing-coders-code-studio' ); ?></p>
+	<p class="wpsstudio-subtitle"><?php esc_html_e( 'Reusable HTML, CSS and plain text. Save inactive, review, then activate where needed.', 'glowing-coders-code-studio' ); ?></p>
 	<?php if ( Renderer::paused() ) : ?>
 		<div class="notice notice-warning inline"><p><?php esc_html_e( 'All snippet output is paused. Active settings are preserved and snippets remain editable.', 'glowing-coders-code-studio' ); ?></p></div>
 	<?php endif; ?>

@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 	foreach ( array(
 		''     => __( 'All Snippets', 'glowing-coders-code-studio' ),
 		'html' => 'HTML',
+		'css'  => 'CSS',
 		'text' => __( 'Plain Text', 'glowing-coders-code-studio' ),
 	) as $wpsstudio_key => $wpsstudio_label ) :
 		?>
@@ -34,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
 		$wpsstudio_snippet_id = (int) $wpsstudio_row['id'];
 		$wpsstudio_revision   = (int) $wpsstudio_row['revision'];
 		$wpsstudio_active     = 'active' === $wpsstudio_row['status'];
-		$wpsstudio_shortcode  = '[wpsstudio id="' . $wpsstudio_snippet_id . '"]';
+		$wpsstudio_shortcode  = 'css' === $wpsstudio_row['type'] ? __( 'Site-wide CSS', 'glowing-coders-code-studio' ) : '[wpsstudio id="' . $wpsstudio_snippet_id . '"]';
 		?>
 		<tr>
 			<th scope="row"><a href="<?php echo esc_url( $this->url( array( 'id' => $wpsstudio_snippet_id ) ) ); ?>"><?php echo esc_html( $wpsstudio_row['title'] ); ?></a>
@@ -42,13 +43,21 @@ defined( 'ABSPATH' ) || exit;
 			if ( 64 !== strlen( $wpsstudio_row['signature'] ) ) :
 				?>
 				<span class="wpsstudio-review"><?php esc_html_e( 'Review required', 'glowing-coders-code-studio' ); ?></span><?php endif; ?></th>
-			<td><span class="wpsstudio-type wpsstudio-type-<?php echo esc_attr( $wpsstudio_row['type'] ); ?>"><?php echo 'html' === $wpsstudio_row['type'] ? 'HTML' : esc_html__( 'Text', 'glowing-coders-code-studio' ); ?></span></td>
-			<td><div class="wpsstudio-shortcode-control"><label class="screen-reader-text" for="wpsstudio-shortcode-<?php echo esc_attr( (string) $wpsstudio_snippet_id ); ?>"><?php echo esc_html( sprintf( /* translators: %s: snippet title. */ __( 'Shortcode for %s', 'glowing-coders-code-studio' ), $wpsstudio_row['title'] ) ); ?></label><input id="wpsstudio-shortcode-<?php echo esc_attr( (string) $wpsstudio_snippet_id ); ?>" type="text" readonly value="<?php echo esc_attr( $wpsstudio_shortcode ); ?>"><button type="button" class="button button-small wpsstudio-copy" data-target="wpsstudio-shortcode-<?php echo esc_attr( (string) $wpsstudio_snippet_id ); ?>" data-copied="<?php esc_attr_e( 'Shortcode copied.', 'glowing-coders-code-studio' ); ?>" data-manual="<?php esc_attr_e( 'Shortcode selected. Copy it using your keyboard.', 'glowing-coders-code-studio' ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: snippet title. */ __( 'Copy shortcode for %s', 'glowing-coders-code-studio' ), $wpsstudio_row['title'] ) ); ?>"><?php esc_html_e( 'Copy', 'glowing-coders-code-studio' ); ?></button></div></td>
+			<td><span class="wpsstudio-type wpsstudio-type-<?php echo esc_attr( $wpsstudio_row['type'] ); ?>"><?php echo esc_html( strtoupper( $wpsstudio_row['type'] ) ); ?></span></td>
+			<td>
+			<?php
+			if ( 'css' === $wpsstudio_row['type'] ) :
+				?>
+				<?php esc_html_e( 'Site-wide CSS', 'glowing-coders-code-studio' ); ?>
+				<?php
+else :
+	?>
+				<div class="wpsstudio-shortcode-control"><label class="screen-reader-text" for="wpsstudio-shortcode-<?php echo esc_attr( (string) $wpsstudio_snippet_id ); ?>"><?php echo esc_html( sprintf( /* translators: %s: snippet title. */ __( 'Shortcode for %s', 'glowing-coders-code-studio' ), $wpsstudio_row['title'] ) ); ?></label><input id="wpsstudio-shortcode-<?php echo esc_attr( (string) $wpsstudio_snippet_id ); ?>" type="text" readonly value="<?php echo esc_attr( $wpsstudio_shortcode ); ?>"><button type="button" class="button button-small wpsstudio-copy" data-target="wpsstudio-shortcode-<?php echo esc_attr( (string) $wpsstudio_snippet_id ); ?>" data-copied="<?php esc_attr_e( 'Shortcode copied.', 'glowing-coders-code-studio' ); ?>" data-manual="<?php esc_attr_e( 'Shortcode selected. Copy it using your keyboard.', 'glowing-coders-code-studio' ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: snippet title. */ __( 'Copy shortcode for %s', 'glowing-coders-code-studio' ), $wpsstudio_row['title'] ) ); ?>"><?php esc_html_e( 'Copy', 'glowing-coders-code-studio' ); ?></button></div><?php endif; ?></td>
 			<td><form method="post" action="<?php echo esc_url( $this->url() ); ?>"><?php $this->fields( $wpsstudio_active ? 'deactivate' : 'activate', $wpsstudio_snippet_id, $wpsstudio_revision ); ?><button type="submit" class="wpsstudio-switch" role="switch" aria-checked="<?php echo $wpsstudio_active ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: snippet title. */ __( 'Active status for %s', 'glowing-coders-code-studio' ), $wpsstudio_row['title'] ) ); ?>"
 			<?php
 			if ( ! $wpsstudio_active ) :
 				?>
-				data-confirm="<?php esc_attr_e( 'Activate this reviewed content wherever its shortcode is used?', 'glowing-coders-code-studio' ); ?>"<?php endif; ?>><span class="wpsstudio-switch-track" aria-hidden="true"></span><span><?php echo $wpsstudio_active ? esc_html__( 'Active', 'glowing-coders-code-studio' ) : esc_html__( 'Inactive', 'glowing-coders-code-studio' ); ?></span></button></form></td>
+				data-confirm="<?php esc_attr_e( 'Activate this reviewed snippet? CSS applies across the public site; HTML and text use shortcodes.', 'glowing-coders-code-studio' ); ?>"<?php endif; ?>><span class="wpsstudio-switch-track" aria-hidden="true"></span><span><?php echo $wpsstudio_active ? esc_html__( 'Active', 'glowing-coders-code-studio' ) : esc_html__( 'Inactive', 'glowing-coders-code-studio' ); ?></span></button></form></td>
 			<td><div class="wpsstudio-actions"><a class="button button-small" href="<?php echo esc_url( $this->url( array( 'id' => $wpsstudio_snippet_id ) ) ); ?>"><?php esc_html_e( 'Edit', 'glowing-coders-code-studio' ); ?></a><form method="post" action="<?php echo esc_url( $this->url() ); ?>"><?php $this->fields( 'delete', $wpsstudio_snippet_id, $wpsstudio_revision ); ?><button class="button button-small wpsstudio-delete" data-confirm="<?php esc_attr_e( 'Permanently delete this snippet? This cannot be undone.', 'glowing-coders-code-studio' ); ?>"><?php esc_html_e( 'Delete', 'glowing-coders-code-studio' ); ?></button></form></div></td>
 		</tr>
 	<?php endforeach; ?>

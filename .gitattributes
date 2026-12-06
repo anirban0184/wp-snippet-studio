@@ -10,3 +10,4 @@
 /phpcs.xml.dist export-ignore
 /.gitignore export-ignore
 /.gitattributes export-ignore
+/directory-assets export-ignore

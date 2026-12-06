@@ -17,7 +17,7 @@ final class Repository {
 
 	public function get( int $id ): ?array {
 		global $wpdb;
-		$row = $this->query( fn() => $wpdb->get_row( $wpdb->prepare( "SELECT * FROM %i WHERE id = %d AND type IN ('html','text')", $this->table, $id ), ARRAY_A ) );
+		$row = $this->query( fn() => $wpdb->get_row( $wpdb->prepare( "SELECT * FROM %i WHERE id = %d AND type IN ('html','text','css')", $this->table, $id ), ARRAY_A ) );
 		return $row ? $row : null;
 	}
 
@@ -28,22 +28,28 @@ final class Repository {
 		if ( in_array( $type, Validator::TYPES, true ) ) {
 			return $this->query( fn() => $wpdb->get_results( $wpdb->prepare( 'SELECT id,title,type,status,revision,signature FROM %i WHERE type = %s ORDER BY id ASC LIMIT 25 OFFSET %d', $this->table, $type, $offset ), ARRAY_A ) ) ?? array();
 		}
-		return $this->query( fn() => $wpdb->get_results( $wpdb->prepare( "SELECT id,title,type,status,revision,signature FROM %i WHERE type IN ('html','text') ORDER BY id ASC LIMIT 25 OFFSET %d", $this->table, $offset ), ARRAY_A ) ) ?? array();
+		return $this->query( fn() => $wpdb->get_results( $wpdb->prepare( "SELECT id,title,type,status,revision,signature FROM %i WHERE type IN ('html','text','css') ORDER BY id ASC LIMIT 25 OFFSET %d", $this->table, $offset ), ARRAY_A ) ) ?? array();
 	}
 
 	public function counts(): array {
 		global $wpdb;
 		$counts = array_fill_keys( Validator::TYPES, 0 );
-		foreach ( $this->query( fn() => $wpdb->get_results( $wpdb->prepare( "SELECT type, COUNT(*) AS total FROM %i WHERE type IN ('html','text') GROUP BY type", $this->table ), ARRAY_A ) ) ?? array() as $row ) {
+		foreach ( $this->query( fn() => $wpdb->get_results( $wpdb->prepare( "SELECT type, COUNT(*) AS total FROM %i WHERE type IN ('html','text','css') GROUP BY type", $this->table ), ARRAY_A ) ) ?? array() as $row ) {
 			$counts[ $row['type'] ] = (int) $row['total'];
 		}
 		$counts['all'] = array_sum( $counts );
 		return $counts;
 	}
 
+	/** Retrieve active styles in a stable order; every row is verified before output. */
+	public function active_css(): array {
+		global $wpdb;
+		return $this->query( fn() => $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE type = 'css' AND status = 'active' ORDER BY id ASC", $this->table ), ARRAY_A ) ) ?? array();
+	}
+
 	public function legacy_count(): int {
 		global $wpdb;
-		return (int) $this->query( fn() => $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE type NOT IN ('html','text')", $this->table ) ) );
+		return (int) $this->query( fn() => $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE type NOT IN ('html','text','css')", $this->table ) ) );
 	}
 
 	private function signature( array $row ): string {
@@ -59,7 +65,7 @@ final class Repository {
 	}
 
 	public function valid_content( array $row ): bool {
-		if ( ! $this->verified( $row ) || 'shortcode' !== $row['scope'] ) {
+		if ( ! $this->verified( $row ) || ( 'css' === $row['type'] ? 'frontend' : 'shortcode' ) !== $row['scope'] ) {
 			return false;
 		}
 		$validated = Validator::snippet( $row );

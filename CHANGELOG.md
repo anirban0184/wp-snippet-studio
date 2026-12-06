@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Add reviewed frontend CSS snippets, editor support and output pause.
+- Refresh branding and directory listing assets.
+
 ## 1.0.2
 
 - Sanitize the unslashed action nonce before verification.

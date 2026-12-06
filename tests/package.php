@@ -2,7 +2,7 @@
 /** Inspect the exact submission ZIP without booting WordPress. */
 
 $root = dirname( __DIR__ );
-$file = $root . '/build/glowing-coders-code-studio-1.0.2.zip';
+$file = $root . '/build/glowing-coders-code-studio-1.1.0.zip';
 $zip = new ZipArchive();
 if ( true !== $zip->open( $file ) || 15 !== $zip->numFiles ) { throw new RuntimeException( 'Unexpected installation manifest.' ); }
 for ( $i = 0; $i < $zip->numFiles; ++$i ) {

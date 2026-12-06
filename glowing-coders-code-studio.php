@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Glowing Coders Code Studio
  * Description: Reuse reviewed HTML and plain text with inactive-first saves, individual controls and shortcodes.
- * Version: 1.0.2
+ * Version: 1.1.0
  * Requires at least: 6.4
  * Requires PHP: 8.2
  * Author: Glowing Coders
@@ -18,7 +18,7 @@ namespace GlowingCoders\WPSnippetStudio;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WPSSTUDIO_VERSION', '1.0.2' );
+define( 'WPSSTUDIO_VERSION', '1.1.0' );
 define( 'WPSSTUDIO_FILE', __FILE__ );
 define( 'WPSSTUDIO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPSSTUDIO_URL', plugin_dir_url( __FILE__ ) );

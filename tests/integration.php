@@ -28,10 +28,10 @@ $activate = static function ( $id ) use ( $repo ) {
 };
 try {
 	$check( Installer::ready() && Permissions::can_manage(), 'Authorized installed content edition' );
-	$check( '1.0.2' === WPSSTUDIO_VERSION && ! class_exists( 'GlowingCoders\\WPSnippetStudio\\Runner' ), 'Only content renderer loaded' );
+	$check( '1.1.0' === WPSSTUDIO_VERSION && ! class_exists( 'GlowingCoders\\WPSnippetStudio\\Runner' ), 'Only content renderer loaded' );
 	$check( ! is_file( WPSSTUDIO_PATH . 'includes/class-runner.php' ), 'Executable runner absent from installed package' );
-	$check( array( 'html', 'text' ) === Validator::TYPES, 'Only content types accepted' );
-	foreach ( array( 'php', 'js', 'css', 'PHP', 'unknown' ) as $type ) {
+	$check( array( 'html', 'text', 'css' ) === Validator::TYPES, 'Only content types accepted' );
+	foreach ( array( 'php', 'js', 'PHP', 'unknown' ) as $type ) {
 		$check( is_wp_error( $repo->save( $input( $type, 'content' ) ) ), 'Unsupported type rejected: ' . $type );
 	}
 	foreach ( array( 'title', 'description', 'code', 'type' ) as $field ) {
