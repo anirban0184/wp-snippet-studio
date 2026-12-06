@@ -35,7 +35,7 @@ async function submit( button, pattern ) {
 }
 async function create( type, content, title ) {
 	await page.goto( base + '/wp-admin/admin.php?page=wpsstudio-new' );
-	check( JSON.stringify( await page.locator( '#wpsstudio-type option' ).evaluateAll( els => els.map( e => e.value ) ) ) === '["html","text"]', 'Only HTML/text editor options' );
+	check( JSON.stringify( await page.locator( '#wpsstudio-type option' ).evaluateAll( els => els.map( e => e.value ) ) ) === '["html","text","css"]', 'HTML/text/CSS editor options' );
 	check( ! await page.locator( '#wpsstudio-scope, [name=priority]' ).count(), 'No executable run locations or priority controls' );
 	await page.locator( '#wpsstudio-title' ).fill( title );
 	await page.locator( '#wpsstudio-type' ).selectOption( type );
@@ -49,7 +49,7 @@ async function create( type, content, title ) {
 try {
 	await login( page, fixture.admin );
 	await page.goto( studio );
-	check( await page.locator( '.wpsstudio-tabs a' ).count() === 3, 'All/HTML/Text navigation' );
+	check( await page.locator( '.wpsstudio-tabs a' ).count() === 4, 'All/HTML/Text/CSS navigation' );
 	check( await page.locator( '.wpsstudio-table tbody tr' ).count() === 25, 'First page contains 25 records' );
 	for ( const width of [ 1440, 1024, 782, 736, 480, 360, 320 ] ) {
 		await page.setViewportSize( { width, height: 1000 } );
@@ -102,7 +102,7 @@ try {
 	await page.goto( base + '/wp-admin/admin.php?page=wpsstudio-new' );
 	const nonce = await page.locator( '.wpsstudio-editor-form input[name="_wpnonce"]' ).inputValue();
 	response = await context.request.post( base + '/wp-admin/admin.php?page=wpsstudio-new', { form: { wpsstudio_action: 'save', id: '0', revision: '0', _wpnonce: nonce, type: 'php', title: 'Rejected PHP', description: '', code: 'update_option("wpsstudio_forbidden", 1);' } } );
-	check( ( await response.text() ).includes( 'Choose HTML or plain text.' ), 'Forged PHP save rejected with a valid creation nonce' );
+	check( ( await response.text() ).includes( 'Choose HTML, CSS or plain text.' ), 'Forged PHP save rejected with a valid creation nonce' );
 	const anonymous = await browser.newContext();
 	response = await anonymous.request.get( studio );
 	check( response.url().includes( 'wp-login.php' ) && !( await response.text() ).includes( 'Reusable HTML' ), 'Anonymous admin access denied' );
