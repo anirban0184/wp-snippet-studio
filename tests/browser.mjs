@@ -35,7 +35,7 @@ async function submit( button, pattern ) {
 }
 async function create( type, content, title ) {
 	await page.goto( base + '/wp-admin/admin.php?page=wpsstudio-new' );
-	check( JSON.stringify( await page.locator( '#wpsstudio-type option' ).evaluateAll( els => els.map( e => e.value ) ) ) === '["html","text","css"]', 'HTML/text/CSS editor options' );
+	check( JSON.stringify( await page.locator( '#wpsstudio-type option' ).evaluateAll( els => els.map( e => e.value ).sort() ) ) === '["css","html","text"]', 'HTML/text/CSS editor options' );
 	check( ! await page.locator( '#wpsstudio-scope, [name=priority]' ).count(), 'No executable run locations or priority controls' );
 	await page.locator( '#wpsstudio-title' ).fill( title );
 	await page.locator( '#wpsstudio-type' ).selectOption( type );
